@@ -1,0 +1,74 @@
+/* --- Base & Layout --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --sidebar-width: 260px;
+    --dark-blue: #192a4d;
+    --light-text: #a9b3c9;
+    --active-bg: #0d172e;
+    --hover-bg: #2c3e61;
+    --page-bg: #F7F8FA;
+}
+
+body { font-family: 'Inter', sans-serif; background-color: var(--page-bg); }
+
+.admin-container { min-height: 100vh; }
+
+/* --- Sidebar --- */
+.sidebar { width: var(--sidebar-width); background-color: var(--dark-blue); color: var(--light-text); padding: 20px 0; transition: transform 0.3s ease; }
+.workspace-selector { padding: 15px 20px; border-bottom: 1px solid var(--hover-bg); font-weight: 600; color: #fff; }
+.nav-menu { margin-top: 20px; padding: 0 15px; }
+.nav-link { display: flex; align-items: center; padding: 12px 15px; text-decoration: none; color: var(--light-text); border-radius: 8px; font-weight: 500; margin-bottom: 5px; transition: all 0.3s; }
+.nav-link:hover { background-color: var(--hover-bg); color: #fff; }
+.nav-link.active { background-color: var(--active-bg); color: #fff; font-weight: 600; }
+.nav-icon { width: 20px; margin-right: 15px; }
+
+/* --- Main Content --- */
+.main-wrapper { padding: 30px 40px; }
+.top-bar { margin-bottom: 40px; }
+.overview-title { font-size: 2.5rem; font-weight: 700; }
+.profile-area { position: relative; }
+.profile-btn { background-color: #E6E6FA; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; color: #5c3b90; cursor: pointer; }
+.profile-dropdown { display: none; position: absolute; top: 55px; right: 0; background-color: #fff; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); width: 220px; z-index: 100; }
+.profile-dropdown.show { display: block; }
+
+/* --- User Management --- */
+#user-management-section { background-color: #fff; border-radius: 12px; padding: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+.add-user-btn { font-weight: 600; }
+
+/* Table styling */
+.table { border-collapse: separate; border-spacing: 0; }
+.table th { font-weight: 600; color: #888; font-size: 0.85rem; text-transform: uppercase; }
+.table td, .table th { padding: 1rem; border-bottom: 1px solid #f0f0f0; vertical-align: middle; }
+.table tbody tr:last-child td { border-bottom: none; }
+
+/* Action Buttons */
+.table .btn-sm { padding: 0.25rem 0.6rem; font-size: 0.8rem; }
+
+/* Modal Styling */
+.modal-content { border-radius: 12px; border: none; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+.modal-header { border-bottom: 1px solid #f0f0f0; }
+.modal-footer { border-top: 1px solid #f0f0f0; }
+
+/* Responsive */
+@media (max-width: 992px) {
+    .main-wrapper { padding: 20px; }
+    .overview-title { font-size: 2rem; }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100%;
+        z-index: 1050;
+        transform: translateX(-100%);
+    }
+    .sidebar.collapsed {
+        transform: translateX(0);
+    }
+    .main-wrapper.sidebar-active {
+        margin-left: var(--sidebar-width);
+    }
+}

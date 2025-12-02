@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | LineageX</title>
+    <link rel="stylesheet" href="/static/css/login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+</head>
+<body>
+    <div class="background-animation"></div>
+    <div class="login-wrapper">
+        <div class="login-left">
+            <div class="brand-container">
+                <h1 class="brand-name">LineageX</h1>
+            </div>
+            <div class="tagline-container">
+                <h2 class="tagline">Visualize Your Data's Journey</h2>
+                <p class="description">Unlock end-to-end data lineage and observability to build trust in your data.</p>
+            </div>
+        </div>
+        <div class="login-right">
+            <div class="login-form-container">
+                <h3>USER LOGIN</h3>
+                <div id="error-message" class="error-banner"></div>
+                <form id="login-form">
+                    <div class="input-group">
+                        <i data-feather="user" class="input-icon"></i>
+                        <input type="text" id="username" placeholder="Username" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="password" placeholder="Password" required>
+                        <i data-feather="lock" class="input-icon-right"></i>
+                    </div>
+                    <button type="submit" class="btn-login">LOGIN</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        feather.replace();
+        
+        document.getElementById("login-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+
+            fetch("/api/login", { 
+                method: "POST", 
+                headers: { "Content-Type": "application/json" }, 
+                body: JSON.stringify({ username, password })
+            })
+            .then(res => res.json())
+            .then(data => {
+                const errorMessage = document.getElementById("error-message");
+                if (data.success) {
+                    errorMessage.style.display = "none";
+                    window.location.href = data.redirect || "/";
+                } else {
+                    errorMessage.textContent = data.message;
+                    errorMessage.style.display = "block";
+                }
+            });
+        });
+    </script></body>
+</html>

@@ -1,0 +1,121 @@
+/* --- Data Lineage Section --- */
+#lineage-results .card {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    border: none;
+}
+
+#lineage-results .card-header {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
+
+/* --- Lineage Visualization --- */
+#lineage-visualization {
+    padding: 2rem;
+}
+
+.lineage-node {
+    border: 2px solid #0d6efd;
+    background-color: #e7f1ff;
+    color: #0d6efd;
+    border-radius: 8px;
+    padding: 0.8rem 1.2rem;
+    font-weight: 500;
+    margin: 0 0.5rem;
+}
+
+.lineage-node.target {
+    border-color: #dc3545;
+    background-color: #f8d7da;
+    color: #dc3545;
+}
+
+/* --- Transformation Details --- */
+#transformation-tabs .nav-link {
+    font-weight: 500;
+    color: #6c757d;
+}
+
+#transformation-tabs .nav-link.active {
+    font-weight: 600;
+    color: #0d6efd;
+    border-bottom: 3px solid #0d6efd;
+}
+
+.summary-card {
+    background-color: #f8f9fa;
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    height: 100%;
+}
+
+.summary-card h4 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #0d6efd;
+    margin: 0;
+}
+
+.summary-card p {
+    font-weight: 500;
+    color: #6c757d;
+    margin: 0;
+}
+
+.transformation-step {
+    background-color: #fffbe6;
+    border: 1px solid #ffeeba;
+    color: #856404;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    margin: 0.3rem;
+    font-weight: 500;
+}
+
+#openlineage pre {
+    background-color: #282c34;
+    color: #abb2bf;
+    padding: 1rem;
+    border-radius: 8px;
+    max-height: 400px;
+}
+
+/* --- Export Section --- */
+.btn-outline-success {
+    color: #198754;
+    border-color: #198754;
+}
+.btn-outline-success:hover {
+    background-color: #198754;
+    color: #fff;
+}
+
+.btn-outline-primary {
+    color: #0d6efd;
+    border-color: #0d6efd;
+}
+.btn-outline-primary:hover {
+    background-color: #0d6efd;
+    color: #fff;
+}
+
+.btn-outline-info {
+    color: #0dcaf0;
+    border-color: #0dcaf0;
+}
+.btn-outline-info:hover {
+    background-color: #0dcaf0;
+    color: #fff;
+}
+
+.btn-outline-dark {
+    color: #212529;
+    border-color: #212529;
+}
+.btn-outline-dark:hover {
+    background-color: #212529;
+    color: #fff;
+}
